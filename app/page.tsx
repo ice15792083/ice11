@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect, type MouseEventHandler, type CSSProperties } from 'react';
+import AuthPanel from "./auth-panel";
+import Image from "next/image";
 
 // ============================================================================
 // SYSTEM THEME TOKENS (ธีมระบบ: Modern Orange + White)
@@ -242,9 +244,11 @@ const SafeImage = ({ src, alt, className = '', onClick, fallbackLabel = 'ร้�
   const imgSrc = failedSrc === src ? fallbackSrc : src || fallbackSrc;
 
   return (
-    <img
+    <Image
       src={imgSrc}
       alt={alt}
+      width={800}
+      height={600}
       onClick={onClick}
       onError={() => {
         if (src && imgSrc !== fallbackSrc) {
@@ -1454,18 +1458,7 @@ export default function App() {
                ============================================================== */}
             {activeScreen === 'profile' && (
               <div className="space-y-3">
-                <div style={{ backgroundColor: PALETTE.cardBg, borderColor: PALETTE.border }} className="rounded-2xl border p-4 flex items-center gap-3">
-                  <div
-                    style={btnPrimaryStyle}
-                    className="w-12 h-12 rounded-full font-bold text-base flex items-center justify-center shrink-0"
-                  >
-                    SK
-                  </div>
-                  <div>
-                    <h3 style={{ color: PALETTE.inkPrimary }} className="font-bold text-sm">ผู้ใช้งานสุโขทัย</h3>
-                    <p style={{ color: PALETTE.inkSecondary }} className="text-xs">สมาชิกระดับ Silver • ใช้บริการ {historyList.length} ครั้ง</p>
-                  </div>
-                </div>
+                <AuthPanel historyCount={historyList.length} />
 
                 <div style={{ backgroundColor: PALETTE.cardBg, borderColor: PALETTE.border }} className="rounded-2xl border p-3.5 space-y-3">
                   <div className="flex items-center justify-between">

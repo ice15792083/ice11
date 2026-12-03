@@ -11,11 +11,7 @@ export async function updateSession(request: NextRequest) {
     );
   }
 
-  let supabaseResponse = NextResponse.next({
-    request: {
-      headers: request.headers,
-    },
-  });
+  let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
@@ -27,11 +23,7 @@ export async function updateSession(request: NextRequest) {
           request.cookies.set(name, value);
         });
 
-        supabaseResponse = NextResponse.next({
-          request: {
-            headers: request.headers,
-          },
-        });
+        supabaseResponse = NextResponse.next({ request });
 
         cookiesToSet.forEach(({ name, value, options }) => {
           supabaseResponse.cookies.set(name, value, options);
@@ -40,7 +32,6 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Refresh the session and ensure stale auth cookies are replaced.
   await supabase.auth.getUser();
 
   return supabaseResponse;
